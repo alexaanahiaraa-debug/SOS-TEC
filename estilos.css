@@ -1,0 +1,316 @@
+/* =================================
+   1. CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F5F7FA;
+    color: #173B70;
+}
+
+
+/* =================================
+   2. ENCABEZADO
+================================= */
+
+header {
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    font-size: 30px;
+    color: #173B70;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #173B70;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #D9363E;
+}
+
+
+/* =================================
+   3. PRESENTACIÓN
+================================= */
+
+.presentacion {
+    display: flex;
+    align-items: center;
+    background-color: #173B70;
+    color: white;
+    min-height: 300px;
+    overflow: hidden;
+}
+
+.texto-presentacion {
+    flex: 1;
+    padding: 50px 6%;
+}
+
+.texto-presentacion h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.texto-presentacion h2 span {
+    color: #F4C542;
+}
+
+.texto-presentacion p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.imagen-escuela {
+    flex: 1;
+    height: 300px;
+}
+
+.imagen-escuela img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.letra-roja {
+    color: #D9363E;
+}
+
+.letra-amarilla {
+    color: #E6B52E;
+}
+
+.letra-azul {
+    color: #2465A5;
+}
+
+/* =================================
+   4. PROTOCOLOS
+================================= */
+
+.protocolos {
+    padding: 40px 5%;
+}
+
+.protocolos h2 {
+    text-align: center;
+    background-color: #D9363E;
+    color: white;
+    padding: 15px;
+    border-radius: 30px;
+    margin-bottom: 30px;
+}
+
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tarjeta {
+    text-decoration: none;
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 15px;
+    color: #173B70;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.10);
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.icono {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.tarjeta h3 {
+    margin-bottom: 8px;
+    font-size: 19px;
+}
+
+.tarjeta p {
+    font-size: 14px;
+}
+
+
+/* COLORES DE LAS TARJETAS */
+
+.incendio {
+    background-color: #FCE1E1;
+    border: 2px solid #D9363E;
+}
+
+.tiroteo {
+    background-color: #DFEFFB;
+    border: 2px solid #318AC5;
+}
+
+.inundacion {
+    background-color: #DDF3FA;
+    border: 2px solid #55B7DD;
+}
+
+.sismo {
+    background-color: #FFF0DE;
+    border: 2px solid #EF9847;
+}
+
+.amenaza {
+    background-color: #FFF4D0;
+    border: 2px solid #F4C542;
+}
+
+.auxilios {
+    background-color: #E1EBF8;
+    border: 2px solid #173B70;
+}
+
+.violencia {
+    background-color: #f6e4f1;
+    border: 2px solid #D58ABD;
+}
+
+
+/* =================================
+   5. HERRAMIENTAS ESCOLARES
+================================= */
+
+.herramientas {
+    padding: 20px 5% 40px;
+}
+
+.herramientas h2 {
+    background-color: #173B70;
+    color: white;
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.contenedor-herramientas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.contenedor-herramientas a {
+    text-decoration: none;
+    color: #173B70;
+    font-weight: bold;
+    padding: 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.contenedor-herramientas a:hover {
+    background-color: #E2EAF5;
+    color: #D9363E;
+}
+
+
+/* =================================
+   6. PIE DE PÁGINA
+================================= */
+
+footer {
+    background-color: #173B70;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 5px solid #D9363E;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+
+/* =================================
+   7. ADAPTACIÓN A CELULARES
+================================= */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .presentacion {
+        flex-direction: column;
+    }
+
+    .texto-presentacion h2 {
+        font-size: 32px;
+    }
+
+    .imagen-escuela {
+        width: 100%;
+    }
+
+    .contenedor-tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contenedor-herramientas {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+

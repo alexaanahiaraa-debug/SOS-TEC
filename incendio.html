@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SOS TEC | Emergencias escolares</title>
+
+      <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F5F7FA;
+            color: #173B70;
+            line-height: 1.6;
+        }
+
+        /* CONTENIDO */
+
+        main {
+            max-width: 1050px;
+            margin: auto;
+            padding: 30px 5%;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #173B70;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .volver:hover {
+            color: #D9363E;
+        }
+
+        /* ALERTA */
+
+        .alerta {
+            background-color: #D9363E;
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .alerta h2 {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .alerta p {
+            margin-bottom: 15px;
+        }
+
+        .boton {
+            display: inline-block;
+            background-color: white;
+            color: #D9363E;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* SECCIONES */
+
+        .seccion {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+            border-top: 4px solid #173B70;
+        }
+
+        .seccion h2 {
+            margin-bottom: 18px;
+            font-size: 23px;
+        }
+
+        .durante {
+            border-top-color: #F4C542;
+        }
+
+        .antes {
+            border-top-color: #55B7A5;
+        }
+
+        .despues {
+            border-top-color: #318AC5;
+        }
+
+        .especial {
+            border-top-color: #D9363E;
+        }
+
+        /* ¿QUÉ ES UN INCENDIO? */
+
+.informacion-incendio {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+    border-left: 5px solid #D9363E;
+}
+
+.informacion-incendio h2 {
+    color: #173B70;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.informacion-incendio p {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.imagen-incendio {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+/* SEÑALES DE ALERTA */
+
+.senales {
+    background-color: #FFF5D9;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    border-left: 5px solid #F4C542;
+}
+
+.senales h2 {
+    color: #173B70;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.senales li {
+    background-color: white;
+}
+
+        /* COLUMNAS */
+
+        .columnas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .columna h3 {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .hacer h3 {
+            color: #258B73;
+        }
+
+        .evitar h3 {
+            color: #D9363E;
+        }
+
+        /* LISTAS */
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            padding: 12px;
+            margin-bottom: 9px;
+            border-radius: 9px;
+            font-size: 14px;
+            color: #173B70;
+        }
+
+        .hacer li {
+            background-color: #E5F5F1;
+        }
+
+        .evitar li {
+            background-color: #FCE9E9;
+        }
+
+        .hacer li::before {
+            content: "✓  ";
+            color: #258B73;
+            font-weight: bold;
+        }
+
+        .evitar li::before {
+            content: "✕  ";
+            color: #D9363E;
+            font-weight: bold;
+        }
+
+        .lista-simple li {
+            background-color: #EDF2F9;
+        }
+
+        .lista-simple li::before {
+            content: "•  ";
+            color: #D9363E;
+            font-weight: bold;
+        }
+
+        /* AVISO */
+
+        .aviso {
+            background-color: #FFF5D9;
+            border-left: 4px solid #F4C542;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        /* CONTACTOS */
+
+        .contactos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .contacto {
+            background-color: #E8EEF7;
+            color: #173B70;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .contacto strong {
+            display: block;
+            font-size: 25px;
+        }
+
+        .contacto:hover {
+            background-color: #D5E2F2;
+            transform: translateY(-3px);
+        }
+
+        .bomberos {
+            background-color: #FCE1E1;
+            color: #B32630;
+        }
+
+        .nota {
+            font-size: 12px;
+            color: #687B93;
+            margin-top: 15px;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            background-color: #173B70;
+            color: white;
+            padding: 22px 5%;
+            text-align: center;
+            border-top: 5px solid #D9363E;
+            font-size: 13px;
+        }
+
+        /* ADAPTACIÓN A CELULARES */
+
+        @media (max-width: 650px) {
+
+            .columnas {
+                grid-template-columns: 1fr;
+            }
+
+            .contactos {
+                grid-template-columns: 1fr;
+            }
+
+            .alerta h2 {
+                font-size: 25px;
+            }
+
+            .seccion {
+                padding: 18px;
+            }
+
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+
+        <div class="logo">
+            <img src="logo.jpeg" alt="Logo de la escuela"> 
+            <h1>SOS 
+                <span class="letra-roja">T</span>
+                 <span class="letra-amarilla">E</span>
+                  <span class="letra-azul">C</span>
+            </h1>
+        </div>
+        <nav><a href="index.html">Inicio </a> </nav>
+    </header>
+
+
+    <main>
+
+        <section class="alerta">
+
+            <h2>🔥 Incendio</h2>
+
+            <p>
+                Avisá inmediatamente, seguí las indicaciones
+                del personal responsable y evacuá el lugar.
+            </p>
+
+        </section>
+
+        <!-- INFORMACIÓN SOBRE INCENDIOS -->
+
+<section class="informacion-incendio">
+
+    <h2>🔥 ¿Qué es un incendio?</h2>
+
+    <p>
+        Un incendio es un fuego que se propaga sin control
+        y puede poner en peligro a las personas, los animales
+        y las instalaciones.
+    </p>
+
+    <p>
+        Puede originarse por fallas eléctricas, materiales
+        inflamables o descuidos. Por eso, es importante
+        conocer las medidas de prevención y saber cómo
+        actuar ante una emergencia.
+    </p>
+
+    <img
+        src="incendio.jpg"
+        alt="Incendio escolar"
+        class="imagen-incendio"
+    >
+
+</section>
+
+<!-- SEÑALES DE ALERTA -->
+
+<section class="senales">
+
+    <h2>⚠ Señales de alerta</h2>
+
+    <p>
+        Es importante reconocer las señales que pueden
+        indicar la presencia de un incendio:
+    </p>
+
+    <ul class="lista-simple">
+
+        <li>Presencia de humo en aulas, pasillos u otros sectores.</li>
+
+        <li>Olor a quemado.</li>
+
+        <li>Presencia de llamas o chispas.</li>
+
+        <li>Activación de alarmas de incendio.</li>
+
+        <li>Calor inusual proveniente de puertas o instalaciones.</li>
+
+    </ul>
+
+    <p>
+        <strong>Importante:</strong> No esperes a confirmar
+        la presencia de fuego para comunicar una posible
+        situación de riesgo al personal responsable.
+    </p>
+
+</section>
+
+
+        <section class="seccion durante">
+
+            <h2>Durante el incendio</h2>
+
+            <div class="columnas">
+
+                <div class="columna hacer">
+
+                    <h3>✓ QUÉ HACER</h3>
+
+                    <ul>
+                        <li>Avisá al docente o responsable.</li>
+
+                        <li>Seguí las indicaciones y la ruta de evacuación.</li>
+
+                        <li>Caminá de manera ordenada, sin correr ni empujar.</li>
+
+                        <li>Si hay humo, mantenete cerca del suelo.</li>
+
+                        <li>Utilizá las escaleras y salidas habilitadas.</li>
+
+                        <li>Dirigite al punto de encuentro.</li>
+
+                        <li>Avisá si alguien necesita asistencia.</li>
+                    </ul>
+
+                </div>
+
+
+                <div class="columna evitar">
+
+                    <h3>✕ QUÉ NO HACER</h3>
+
+                    <ul>
+                        <li>No utilices ascensores.</li>
+
+                        <li>No vuelvas a buscar tus pertenencias.</li>
+
+                        <li>No corras ni empujes.</li>
+
+                        <li>No te acerques al fuego ni intentes apagarlo.</li>
+
+                        <li>No abras puertas que estén calientes.</li>
+
+                        <li>No te escondas en baños ni armarios.</li>
+
+                        <li>No regreses al edificio sin autorización.</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="aviso">
+                <strong>Importante:</strong>
+                Si una salida está bloqueada, no atravieses
+                el fuego ni el humo. Buscá un lugar seguro,
+                cerrá la puerta y comunicá tu ubicación
+                para que puedan ayudarte.
+            </div>
+
+        </section>
+
+
+        <section class="seccion antes">
+
+            <h2>Antes de un incendio</h2>
+
+            <ul class="lista-simple">
+
+                <li>Conocé las salidas de emergencia cercanas a tu aula.</li>
+
+                <li>Identificá los puntos de encuentro y las rutas de evacuación.</li>
+
+                <li>Ubicá los matafuegos y las alarmas en los planos escolares.</li>
+
+                <li>Participá responsablemente en los simulacros.</li>
+
+                <li>Mantené los pasillos y las salidas libres.</li>
+
+                <li>Prestá atención a las indicaciones de docentes y autoridades.</li>
+
+            </ul>
+
+        </section>
+
+
+        <section class="seccion despues">
+
+            <h2>Después del incendio</h2>
+
+            <ul class="lista-simple">
+
+                <li>Permanecé en el punto de encuentro.</li>
+
+                <li>Avisá si falta algún compañero.</li>
+
+                <li>No vuelvas a ingresar hasta que Bomberos lo autorice.</li>
+
+                <li>Si te sentís mal por haber estado expuesto al humo, pedí atención médica.</li>
+
+                <li>Seguí las indicaciones de las autoridades.</li>
+
+            </ul>
+
+        </section>
+
+
+        <section class="seccion especial">
+
+            <h2>⚠ Si no podés evacuar</h2>
+
+            <ul class="lista-simple">
+
+                <li>Alejate del fuego y buscá un espacio seguro separado del incendio.</li>
+
+                <li>Cerrá la puerta y, si es posible, evitá que ingrese humo.</li>
+
+                <li>Comunicá tu ubicación a los servicios de emergencia.</li>
+
+                <li>Hacé señales desde un lugar seguro.</li>
+
+                <li>Esperá las indicaciones del personal de rescate.</li>
+
+            </ul>
+
+        </section>
+
+
+        <section class="seccion">
+
+            <h2>📞 Contactos de emergencia</h2>
+
+            <div class="contactos">
+
+                <a class="contacto">
+                    <strong>911</strong>
+                    Emergencias
+                </a>
+
+                <a class="contacto bomberos">
+                    <strong>100</strong>
+                    Bomberos
+                </a>
+
+                <a class="contacto">
+                    <strong>107</strong>
+                    Emergencias médicas
+                </a>
+
+            </div>
+
+            <p class="nota">
+                Verificá los números y servicios disponibles
+                en tu localidad y los contactos establecidos
+                por la institución.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            SOS TEC | Prevención y seguridad escolar
+        </p>
+
+        <p>
+            Información para nuestra comunidad educativa.
+        </p>
+
+    </footer>
+
+</body>
+</html>
